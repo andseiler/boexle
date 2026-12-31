@@ -98,8 +98,23 @@
           <select id="country" v-model="customerCountry" class="form-input w-full text-textdark">
             <option value="at">{{ $t('Österreich') }}</option>
             <option value="de">{{ $t('Deutschland') }}</option>
+            <option value="ch">{{ $t('Schweiz') }}</option>
             <option value="other">{{ $t('Andere EU Länder') }}</option>
           </select>
+          <p v-if="customerCountry === 'ch' && deliveryMethod === 'delivery'" class="text-sm text-textdark mt-2">
+            {{ $t('Bei Lieferungen in die Schweiz können zusätzlich Zoll und Einfuhrabgaben anfallen.') }}
+          </p>
+        </div>
+        <div class="form-group w-full mb-4" v-if="customerCountry === 'other'">
+          <label for="countryName" class="form-label">{{ $t('Welches Land?') }}</label>
+          <input
+              id="countryName"
+              type="text"
+              v-model="customerCountryName"
+              :class="['form-input', { error: validate && !validCountry }]"
+              :placeholder="$t('Dein Land')"
+          />
+          <span v-if="validate && !validCountry" class="text-red-500 text-sm pl-1">{{ $t('Bitte gib dein Land an') }}</span>
         </div>
 
         <!-- Versandart Auswahl -->
@@ -143,15 +158,21 @@
         <!-- Hinweis zur Bestätigung -->
         <div class="w-full flex flex-col gap-4 mt-1">
           <p class="text-md text-textdark font-bold">
-            {{ $t('Deine Ledge wird innerhalb einer Woche nach Zahlungseingang versendet.') }}
+            {{ $t('Die Lieferzeit beträgt 2–3 Wochen nach Zahlungseingang.') }}
           </p>
         </div>
 
         <!-- Bestellbutton & Fehleranzeige -->
         <div class="w-full mt-6 flex flex-col gap-2">
+          <p class="text-sm text-textdark">
+            {{ $t('Es gelten unsere AGB. Informationen zu Widerruf und Datenschutz findest du hier:') }}
+            <a href="/agb" target="_blank" class="underline hover:text-primary-500">{{ $t('AGB') }}</a>,
+            <a href="/agb#widerrufsrecht" target="_blank" class="underline hover:text-primary-500">{{ $t('Widerrufsrecht') }}</a>,
+            <a href="/datenschutz" target="_blank" class="underline hover:text-primary-500">{{ $t('Datenschutz') }}</a>
+          </p>
           <button @click="checkout" class="gradient-button w-full py-3 text-lg items-center">
             <CreditCardIcon class="w-6 h-6 mr-2"/>
-            {{ $t('Bestellung absenden') }}
+            {{ $t('Zahlungspflichtig bestellen') }}
           </button>
           <p v-if="responseMessage" class="font-bold mt-2"
              :class="{'text-red-500': isError, 'text-primary-500': !isError}">
@@ -195,8 +216,6 @@ const {rebate, price} = usePreOrderStore();
 
 // Ensure rebate is treated as a number
 const discountedPrice = price.value - Number(rebate.value);
-console.log('Rebate:', rebate);
-console.log('Discounted Price:', discountedPrice);
 const subtotal = computed(() => discountedPrice * quantity.value);
 
 const vatRate = 0.2;
@@ -208,6 +227,7 @@ const customerName = ref('');
 const customerEmail = ref('');
 const customerAddress = ref('');
 const customerCountry = ref('at');
+const customerCountryName = ref('');
 const customerComment = ref('');
 
 const validate = ref(false);
@@ -215,12 +235,15 @@ const validEmail = computed(() => {
   const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return re.test(customerEmail.value);
 });
+const validCountry = computed(() => customerCountry.value !== 'other' || !!customerCountryName.value.trim());
+const countryNames: Record<string, string> = {at: 'Österreich', de: 'Deutschland', ch: 'Schweiz'};
 const validQuantity = computed(() => Number.isInteger(quantity.value) && quantity.value > 0);
 
 const shippingCost = computed(() => {
   if (deliveryMethod.value === 'pickup') return 0;
   if (customerCountry.value === 'at') return 25;
   if (customerCountry.value === 'de') return 25;
+  if (customerCountry.value === 'ch') return 35;
   if (customerCountry.value === 'other') return 35;
   return 0;
 });
@@ -268,8 +291,11 @@ const sendVisitorInfo = async (title: string) => {
   }
 };
 
+const sending = ref(false);
+
 const checkout = async () => {
-  if (!customerName.value || !customerEmail.value || !validQuantity.value || !validEmail.value) {
+  if (sending.value) return;
+  if (!customerName.value || !customerEmail.value || !validQuantity.value || !validEmail.value || !validCountry.value) {
     validate.value = true;
     responseMessage.value = i18n.global.t("Bitte fülle alle Pflichtfelder korrekt aus.");
     isError.value = true;
@@ -280,14 +306,15 @@ const checkout = async () => {
 Dein Name: ${customerName.value}
 Deine E-Mail: ${customerEmail.value}
 Deine Adresse: ${customerAddress.value}
-Land: ${customerCountry.value}
-Versandart: ${deliveryMethod.value}
+Land: ${countryNames[customerCountry.value] ?? customerCountryName.value.trim()}
+Versandart: ${deliveryMethod.value === 'pickup' ? 'Selbstabholung in Innsbruck' : 'Lieferung'}
 Menge: ${quantity.value}
 Farbe: ${cartItem.value.color.name}
 Kommentar: ${customerComment.value}
 Gesamtsumme: ${formatCurrency(total.value)}
 Auftragsbestätigung erfolgt per E-Mail mit den Zahlungshinweisen.`;
 
+  sending.value = true;
   try {
     const response = await fetch('/.netlify/functions/sendTelegramMessage', {
       method: 'POST',
@@ -300,7 +327,8 @@ Auftragsbestätigung erfolgt per E-Mail mit den Zahlungshinweisen.`;
       customerEmail.value = "";
       customerAddress.value = "";
       customerCountry.value = 'at';
-      deliveryMethod.value = 'pickup';
+      customerCountryName.value = "";
+      deliveryMethod.value = 'delivery';
       customerComment.value = "";
       validate.value = false;
       isError.value = false;
@@ -316,6 +344,8 @@ Auftragsbestätigung erfolgt per E-Mail mit den Zahlungshinweisen.`;
   } catch (error) {
     responseMessage.value = i18n.global.t("Verbindungsfehler!");
     isError.value = true;
+  } finally {
+    sending.value = false;
   }
   setTimeout(() => {
     responseMessage.value = "";

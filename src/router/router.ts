@@ -3,6 +3,7 @@ import Home from '../views/Home.vue';
 import Impressum from '../views/Impressum.vue';
 import Datenschutz from '../views/Datenschutz.vue';
 import AGB from '../views/agb.vue';
+import Widerruf from '../views/Widerruf.vue';
 
 const routes = [
   {
@@ -24,16 +25,25 @@ const routes = [
     path: '/agb',
     name: 'AGB',
     component: AGB
+  },
+  {
+    path: '/widerruf',
+    name: 'Widerruf',
+    component: Widerruf
   }
 ];
 
 const router = createRouter({
   history: createWebHistory(),
   routes,
-  scrollBehavior(_to, _from, savedPosition) {
+  scrollBehavior(to, _from, savedPosition) {
     // If the user uses browser navigation buttons and a saved position exists
     if (savedPosition) {
       return savedPosition
+    }
+
+    if (to.hash) {
+      return { el: to.hash }
     }
 
     // Otherwise, scroll to top

@@ -10,7 +10,7 @@
     <p class="mb-4">Diese Webseite wird bei Netlify gehostet. Beim Besuch der Seite werden technische Zugriffsdaten (z. B. IP-Adresse, Datum und Uhrzeit des Zugriffs) in Server-Logfiles gespeichert. Diese Daten dienen ausschließlich der Sicherstellung des technischen Betriebs und werden nicht weitergegeben.</p>
     <p class="mb-4">Netlify Inc.<br>44 Montgomery Street, Suite 300<br>San Francisco, CA 94104, USA<br><a href="https://www.netlify.com/privacy/" target="_blank">Datenschutzerklärung von Netlify</a></p>
     <h2 class="text-2xl font-bold mb-4">4. Kontaktformular und Bestellungen</h2>
-    <p class="mb-4">Wenn Sie uns über das Kontaktformular oder die Bestellseite eine Nachricht senden, erfassen wir die von Ihnen angegebenen Daten (z. B. Name, E-Mail-Adresse, Nachricht, Bestellinformationen).</p>
+    <p class="mb-4">Wenn Sie uns über das Kontaktformular, die Bestellseite oder das Widerrufsformular eine Nachricht senden, erfassen wir die von Ihnen angegebenen Daten (z. B. Name, E-Mail-Adresse, Nachricht, Bestellinformationen).</p>
     <p class="mb-4">Diese Daten werden nicht auf der Webseite gespeichert, sondern direkt über Telegram an uns weitergeleitet.</p>
     <h3 class="text-xl font-bold mb-4">Datenweitergabe an Telegram</h3>
     <p class="mb-4">Zur Übermittlung der Kontakt- und Bestelldaten nutzen wir den Dienst Telegram. Dabei werden Ihre Angaben über eine automatisierte Nachricht an unseren Telegram-Account gesendet.</p>

@@ -3,7 +3,7 @@
     <h1 class="text-3xl font-bold mb-4">Allgemeine Geschäftsbedingungen (AGB)</h1>
 
     <h2 class="text-2xl font-bold mb-4">1. Geltungsbereich</h2>
-    <p class="mb-4">Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge, die über die Webseite pocketledge.de zwischen Andreas Seiler, Weisstraße 9, 6112 Wattens, Österreich (nachfolgend "Verkäufer") und dem Käufer abgeschlossen werden. Sie gelten für Lieferungen nach Österreich, Deutschland und die Schweiz.</p>
+    <p class="mb-4">Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge, die über die Webseite pocketledge.de zwischen Andreas Seiler, Weisstraße 9, 6112 Wattens, Österreich (nachfolgend "Verkäufer") und dem Käufer abgeschlossen werden. Sie gelten für Lieferungen in die Länder der Europäischen Union und in die Schweiz.</p>
 
     <h2 class="text-2xl font-bold mb-4">2. Vertragsabschluss</h2>
     <p class="mb-4">Die Darstellung der Produkte auf der Webseite stellt kein rechtlich bindendes Angebot dar, sondern eine unverbindliche Einladung zur Bestellung. Durch das Absenden der Bestellung gibt der Kunde ein verbindliches Angebot ab. Der Vertrag kommt erst mit der ausdrücklichen Annahme durch den Verkäufer zustande.</p>
@@ -12,17 +12,17 @@
     <p class="mb-4">Alle Preise verstehen sich in Euro inklusive der gesetzlichen Mehrwertsteuer. Es gelten die Preise zum Zeitpunkt der Bestellung. Die Zahlung erfolgt per Vorauskasse, sofern nicht anders vereinbart.</p>
 
     <h2 class="text-2xl font-bold mb-4">4. Lieferung und Versand</h2>
-    <p class="mb-4">Die Lieferung erfolgt an die vom Kunden angegebene Lieferadresse. Versandkosten werden im Bestellprozess separat ausgewiesen. Die Lieferzeit beträgt in der Regel 3–10 Werktage ab Zahlungseingang. Lieferungen erfolgen nach Österreich, Deutschland und in die Schweiz.</p>
+    <p class="mb-4">Die Lieferung erfolgt an die vom Kunden angegebene Lieferadresse. Versandkosten werden im Bestellprozess separat ausgewiesen. Die Lieferzeit beträgt in der Regel 2–3 Wochen ab Zahlungseingang. Lieferungen erfolgen in die Länder der Europäischen Union und in die Schweiz. Bei Lieferungen in die Schweiz können zusätzlich Zoll und Einfuhrabgaben anfallen.</p>
 
     <h2 class="text-2xl font-bold mb-4">5. Eigentumsvorbehalt</h2>
     <p class="mb-4">Die Ware bleibt bis zur vollständigen Bezahlung im Eigentum des Verkäufers.</p>
 
-    <h2 class="text-2xl font-bold mb-4">6. Widerrufsrecht</h2>
+    <h2 id="widerrufsrecht" class="text-2xl font-bold mb-4">6. Widerrufsrecht</h2>
     <p class="mb-4">Verbraucher haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.</p>
 
     <h3 class="text-xl font-bold mb-4">Widerrufsbelehrung</h3>
     <p class="mb-4">Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag, an dem Sie oder ein von Ihnen benannter Dritter, der nicht der Beförderer ist, die Ware in Besitz genommen haben bzw. hat.</p>
-    <p class="mb-4">Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (Andreas Seiler, Weisstraße 9, 6112 Wattens, mail@pocketledge.de) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren.</p>
+    <p class="mb-4">Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (Andreas Seiler, Weisstraße 9, 6112 Wattens, mail@pocketledge.de) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür auch unser <a href="/widerruf" class="underline hover:text-primary-500">Online-Widerrufsformular</a> verwenden.</p>
     <p class="mb-4">Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.</p>
 
     <h3 class="text-xl font-bold mb-4">Folgen des Widerrufs</h3>

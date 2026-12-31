@@ -33,16 +33,12 @@
         <!--          {{ $t('Extrem stabil, in 1 Minute auf- und abgebaut, passt perfekt in eine Eurobox (60x40x30 cm) und wiegt so viel wie ne Bierkiste')}}-->
       </div>
       <div class="hidden sm:block flex flex-col items-center justify-center">
-<!--        <div @click="showOrderModalFunc" class="gradient-button mb-8 mx-auto w-fit">-->
-<!--          <shopping-cart-icon class="w-6"></shopping-cart-icon>-->
-<!--          <span class="flex flex-col items-center"><span>{{ $t('Jetzt bestellen') }}</span>-->
-<!--            <span class="text-sm italic">{{-->
-<!--              $t('Keine Versandkosten (EU)')-->
-<!--            }}</span>-->
-<!--          </span>-->
-<!--        </div>-->
+        <div @click="showOrderModalFunc" class="gradient-button mb-4">
+          <shopping-cart-icon class="w-6"></shopping-cart-icon>
+          <span>{{ $t('Jetzt bestellen') }}</span>
+        </div>
         <div @click="showContactModal=true"
-             class="gradient-button mb-8">
+             class="gradient-button gradient-button-outline custom-color from-primarycontrast-500 to-primarycontrast-600 mb-8">
           <wrench-screwdriver-icon class="w-6"></wrench-screwdriver-icon>
           <span>{{ $t('Jetzt kontaktieren') }}</span>
         </div>
@@ -77,14 +73,10 @@
 <!--        </div>-->
       </div>
       <div class="inline-block sm:hidden flex flex-col items-center mt-4 xs:mt-0">
-<!--        <div @click="showOrderModalFunc" class="w-fit gradient-button mb-8 w-fit mx-auto">-->
-<!--          <shopping-cart-icon class="w-6"></shopping-cart-icon>-->
-<!--          <span class="flex flex-col items-center"><span>{{ $t('Jetzt bestellen') }}</span>-->
-<!--            <span class="text-sm italic">{{-->
-<!--              $t('Keine Versandkosten (EU)')-->
-<!--            }}</span>-->
-<!--          </span>-->
-<!--        </div>-->
+        <div @click="showOrderModalFunc" class="gradient-button mb-4">
+          <shopping-cart-icon class="w-6"></shopping-cart-icon>
+          <span>{{ $t('Jetzt bestellen') }}</span>
+        </div>
 <!--        <div @click="showOrderPlanModalFunc"-->
 <!--            class="gradient-button gradient-button-outline custom-color from-primarycontrast-500 to-primarycontrast-600 mb-8">-->
 <!--          <wrench-screwdriver-icon class="w-6"></wrench-screwdriver-icon>-->
@@ -431,7 +423,7 @@
         <p class="text-4xl text-textdark mb-2 flex flex-col justify-center items-center">
           <span class="font-extrabold">{{ formatCurrency(discountedPrice) }}</span>
         </p>
-        <p class="text-sm mb-6 text-textdark">{{ $t('(inkl. gesetzlicher MwSt)') }}</p>
+        <p class="text-sm mb-6 text-textdark">{{ $t('(inkl. gesetzlicher MwSt)') }} {{ $t('+ Versand') }}</p>
 
         <ul class="text-textdark text-left space-y-3 mb-6">
           <li class="flex items-center">
@@ -461,6 +453,10 @@
         </ul>
 
         <!-- Order Button -->
+        <div @click="showOrderModalFunc" class="gradient-button mb-4">
+          <shopping-cart-icon class="w-6"></shopping-cart-icon>
+          <span>{{ $t('Jetzt bestellen') }}</span>
+        </div>
         <div @click="showContactModal=true"
              class="gradient-button custom-color from-primarycontrast-500 to-primarycontrast-600">
           <wrench-screwdriver-icon class="w-6"></wrench-screwdriver-icon>
@@ -661,17 +657,19 @@ import {
   CheckBadgeIcon,
   VideoCameraIcon,
   PlayPauseIcon,
+  ShoppingCartIcon,
   WrenchScrewdriverIcon
 } from '@heroicons/vue/24/outline'
 //@ts-ignore
 import VideoBackground from 'vue-responsive-video-background-player'
 import useModalStore from '../store/modalStore';
+import useCartStore from '../store/cartStore';
 import usePreOrderStore from '../store/usePreOrderStore';
 import ModalComponent from '../components/ModalComponent.vue';
 
-// const {cartItem} = useCartStore();
+const {cartItem} = useCartStore();
 
-const {showModal, showContactModal, } = useModalStore();
+const {showModal, showContactModal, showOrderModal, showCartModal} = useModalStore();
 const {price, rebate} = usePreOrderStore();
 const isScrolled = ref(false);
 const showHeader = ref(true);
@@ -731,13 +729,13 @@ async function showSetup() {
   await sendVisitorInfo("Setup watched")
 }
 
-// const showOrderModalFunc = () => {
-//   if (cartItem.value) {
-//     showCartModal.value = true;
-//   } else {
-//     showOrderModal.value = true;
-//   }
-// }
+const showOrderModalFunc = () => {
+  if (cartItem.value) {
+    showCartModal.value = true;
+  } else {
+    showOrderModal.value = true;
+  }
+}
 
 const handleScroll = () => {
   isScrolled.value = window.scrollY > 50;

@@ -126,10 +126,11 @@
     <footer class="bg-primarycontrast-500 text-textbright mt-auto">
       <div class="container mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center max-w-screen-xl">
         <p class="text-sm">&copy; {{ new Date().getFullYear() }} PocketLedge. {{ $t('Alle Rechte vorbehalten.') }}</p>
-        <div class="space-x-4 text-sm">
+        <div class="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm">
           <a href="/impressum" class="hover:text-primary-500">{{ $t('Impressum') }}</a>
           <a href="/datenschutz" class="hover:text-primary-500">{{ $t('Datenschutz') }}</a>
           <a href="/agb" class="hover:text-primary-500">{{ $t('AGB') }}</a>
+          <a href="/widerruf" class="hover:text-primary-500">{{ $t('Vertrag widerrufen') }}</a>
         </div>
       </div>
     </footer>
