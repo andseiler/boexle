@@ -667,9 +667,8 @@ import useCartStore from '../store/cartStore';
 import usePreOrderStore from '../store/usePreOrderStore';
 import ModalComponent from '../components/ModalComponent.vue';
 
-// Online-Bestellung: auf true setzen, um die Bestell-Buttons wieder anzuzeigen.
-// Vorher Verpackungsregister (LUCID) für Lieferungen nach Deutschland klären.
-const orderEnabled: boolean = false;
+// Online-Bestellung: auf false setzen, um die Bestell-Buttons auszublenden (Verkauf nur auf Anfrage).
+const orderEnabled: boolean = true;
 
 const {cartItem} = useCartStore();
 
