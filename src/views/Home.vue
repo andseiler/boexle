@@ -33,12 +33,12 @@
         <!--          {{ $t('Extrem stabil, in 1 Minute auf- und abgebaut, passt perfekt in eine Eurobox (60x40x30 cm) und wiegt so viel wie ne Bierkiste')}}-->
       </div>
       <div class="hidden sm:block flex flex-col items-center justify-center">
-        <div @click="showOrderModalFunc" class="gradient-button mb-4">
+        <div v-if="orderEnabled" @click="showOrderModalFunc" class="gradient-button mb-4">
           <shopping-cart-icon class="w-6"></shopping-cart-icon>
           <span>{{ $t('Jetzt bestellen') }}</span>
         </div>
         <div @click="showContactModal=true"
-             class="gradient-button gradient-button-outline custom-color from-primarycontrast-500 to-primarycontrast-600 mb-8">
+             class="gradient-button mb-8" :class="{'gradient-button-outline custom-color from-primarycontrast-500 to-primarycontrast-600': orderEnabled}">
           <wrench-screwdriver-icon class="w-6"></wrench-screwdriver-icon>
           <span>{{ $t('Jetzt kontaktieren') }}</span>
         </div>
@@ -73,7 +73,7 @@
 <!--        </div>-->
       </div>
       <div class="inline-block sm:hidden flex flex-col items-center mt-4 xs:mt-0">
-        <div @click="showOrderModalFunc" class="gradient-button mb-4">
+        <div v-if="orderEnabled" @click="showOrderModalFunc" class="gradient-button mb-4">
           <shopping-cart-icon class="w-6"></shopping-cart-icon>
           <span>{{ $t('Jetzt bestellen') }}</span>
         </div>
@@ -453,7 +453,7 @@
         </ul>
 
         <!-- Order Button -->
-        <div @click="showOrderModalFunc" class="gradient-button mb-4">
+        <div v-if="orderEnabled" @click="showOrderModalFunc" class="gradient-button mb-4">
           <shopping-cart-icon class="w-6"></shopping-cart-icon>
           <span>{{ $t('Jetzt bestellen') }}</span>
         </div>
@@ -666,6 +666,10 @@ import useModalStore from '../store/modalStore';
 import useCartStore from '../store/cartStore';
 import usePreOrderStore from '../store/usePreOrderStore';
 import ModalComponent from '../components/ModalComponent.vue';
+
+// Online-Bestellung: auf true setzen, um die Bestell-Buttons wieder anzuzeigen.
+// Vorher Verpackungsregister (LUCID) für Lieferungen nach Deutschland klären.
+const orderEnabled: boolean = false;
 
 const {cartItem} = useCartStore();
 
