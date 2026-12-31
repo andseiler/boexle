@@ -2,7 +2,7 @@
   <div class="container mx-auto px-4 py-16 max-w-screen-xl">
     <h1 class="text-3xl font-bold mb-4">Datenschutzerklärung</h1>
     <h2 class="text-2xl font-bold mb-4">1. Allgemeine Hinweise</h2>
-    <p class="mb-4">Der Schutz Ihrer persönlichen Daten ist uns ein besonderes Anliegen. Wir verarbeiten Ihre Daten daher ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, TKG 2003).</p>
+    <p class="mb-4">Der Schutz Ihrer persönlichen Daten ist uns ein besonderes Anliegen. Wir verarbeiten Ihre Daten daher ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, TKG 2021).</p>
     <h2 class="text-2xl font-bold mb-4">2. Verantwortlicher</h2>
     <p class="mb-4">Verantwortlich für den Betrieb dieser Webseite ist:</p>
     <p class="mb-4">Andreas Seiler<br>Weisstraße 9<br>6112 Wattens<br>Österreich<br><a href="mailto:info@pocketledge.de">info@pocketledge.de</a></p>

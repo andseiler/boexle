@@ -99,17 +99,9 @@
              class="outline-button">
             <photo-icon class="w-6"></photo-icon>
             <span class="hidden sm:inline">{{ $t('Galerie') }}</span></a>
-          <div class=" hidden xs:inline"><a @click="showContactModal = true" class="outline-button">
+          <a @click="showContactModal = true" class="outline-button">
             <chat-bubble-oval-left-ellipsis-icon class="w-6"></chat-bubble-oval-left-ellipsis-icon>
-            <span class="hidden sm:inline">{{ $t('Kontakt') }}</span></a></div>
-          <a href="https://www.instagram.com/pocket_ledge/" target="_blank" rel="noopener noreferrer"
-                  class="outline-button group">
-            <div class="relative w-6 h-6 flex items-center justify-center">
-              <img src="/images/instagram-icon-white.svg" alt="Instagram" class="w-5.5 h-5.5 absolute transition-opacity duration-0 group-hover:opacity-0" />
-              <img src="/images/instagram-icon-green.svg" alt="Instagram" class="w-5.5 h-5.5 absolute transition-opacity duration-0 opacity-0 group-hover:opacity-100" />
-            </div>
-            <span class="hidden sm:inline">Instagram</span>
-          </a>
+            <span class="hidden sm:inline">{{ $t('Kontakt') }}</span></a>
           <button @click="toggleLanguage"
                   class="outline-button">
             {{ locale === 'en' ? 'DE' : 'EN' }}
@@ -133,7 +125,7 @@
     <!-- Footer (dezent platzierte Links) -->
     <footer class="bg-primarycontrast-500 text-textbright mt-auto">
       <div class="container mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center max-w-screen-xl">
-        <p class="text-sm">&copy; 2025 PocketLedge. {{ $t('Alle Rechte vorbehalten.') }}</p>
+        <p class="text-sm">&copy; {{ new Date().getFullYear() }} PocketLedge. {{ $t('Alle Rechte vorbehalten.') }}</p>
         <div class="space-x-4 text-sm">
           <a href="/impressum" class="hover:text-primary-500">{{ $t('Impressum') }}</a>
           <a href="/datenschutz" class="hover:text-primary-500">{{ $t('Datenschutz') }}</a>
@@ -141,9 +133,6 @@
         </div>
       </div>
     </footer>
-    <div class="fixed bottom-6 right-6 z-50">
-      <InstagramMessageButton />
-    </div>
 
   </div>
 </template>
@@ -172,7 +161,6 @@ import OrderForm  from "../components/OrderForm.vue";
 import VideoBackground from 'vue-responsive-video-background-player'
 import useModalStore from '../store/modalStore';
 import { useRouter } from 'vue-router';
-import InstagramMessageButton from "../components/InstagramMessageButton.vue";
 
 // Initialisiere Swiper Plugins
 SwiperCore.use([Pagination, Autoplay]);

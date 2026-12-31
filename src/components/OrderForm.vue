@@ -91,7 +91,6 @@
           <ArrowRightCircleIcon class="w-6 h-6 mr-2" />
           {{ $t('Adressdaten eingeben') }}
         </button>
-        <InstagramMessageButton :always-full="true"></InstagramMessageButton>
       </div>
     </div>
   </div>
@@ -111,7 +110,6 @@ import type {CartItem} from "../store/cartStore.js";
 import QuantityInput from "./QuantityInput.vue";
 import {i18n} from "../main.ts";
 import usePreOrderStore from '../store/usePreOrderStore';
-import InstagramMessageButton from "./InstagramMessageButton.vue";
 
 const cartStore = useCartStore();
 const { rebate, price } = usePreOrderStore();

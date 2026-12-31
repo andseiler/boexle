@@ -14,13 +14,6 @@
         <div class="border-b border-textdark flex-1 pb-4 mb-4"></div>
       </div>
       <div class="form-group">
-        <label for="" class="form-label">{{ $t('auf Instagram') }}</label>
-        <a class="flex-1 relative cursor-pointer" href="https://ig.me/m/pocket_ledge" target="_blank">
-          <span class="absolute right-4 top-4 text-textdark cursor-pointer hover:text-primary-500"><ArrowTopRightOnSquareIcon class="w-6"></ArrowTopRightOnSquareIcon></span>
-          <input type="text" readonly value="@pocket_ledge" ref="emailInput" class="form-input w-full cursor-pointer">
-        </a>
-      </div>
-      <div class="form-group">
         <label for="" class="form-label">{{ $t('per Email') }}</label>
         <div class="flex-1 relative">
           <span class="absolute right-4 top-4 text-textdark cursor-pointer hover:text-primary-500" @click="copyEmailToClipboard"><ClipboardDocumentCheckIcon class="w-6"></ClipboardDocumentCheckIcon></span>
@@ -38,7 +31,7 @@
 
 <script setup lang="ts">
 import TelegramChat from "./TelegramChat.vue";
-import {ClipboardDocumentCheckIcon, ArrowTopRightOnSquareIcon} from "@heroicons/vue/24/outline";
+import {ClipboardDocumentCheckIcon} from "@heroicons/vue/24/outline";
 import {computed, ref, defineProps} from "vue";
 const emailInput = ref(null);
 const emailAddress = computed(()=>'mail@pocketledge.de')

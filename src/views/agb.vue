@@ -43,7 +43,7 @@
     <p class="mb-4">Es gilt österreichisches Recht unter Ausschluss des UN-Kaufrechts. Für Verträge mit Verbrauchern gilt diese Rechtswahl nur, soweit dadurch keine zwingenden Bestimmungen des Rechts des Staates, in dem der Verbraucher seinen gewöhnlichen Aufenthalt hat, eingeschränkt werden. Gerichtsstand ist Innsbruck, soweit gesetzlich zulässig.</p>
 
     <h2 class="text-2xl font-bold mb-4">10. Streitbeilegung</h2>
-    <p class="mb-4">Verbraucher haben die Möglichkeit, Beschwerden an die Online-Streitbeilegungsplattform der EU zu richten: <a href="https://ec.europa.eu/consumers/odr" target="_blank">https://ec.europa.eu/consumers/odr</a>. Sie können Ihre Beschwerde auch direkt an uns unter mail@pocketledge.de richten.</p>
+    <p class="mb-4">Sie können Ihre Beschwerde direkt an uns unter mail@pocketledge.de richten.</p>
   </div>
 </template>
 

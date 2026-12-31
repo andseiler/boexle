@@ -21,7 +21,7 @@
     <h2 class="text-2xl font-bold mt-8 mb-4">Haftung für Links</h2>
     <p class="mb-4">Diese Webseite enthält Links zu externen Webseiten Dritter. Für deren Inhalte übernehmen wir keine Haftung, da wir darauf keinen Einfluss haben.</p>
     <h2 class="text-2xl font-bold mt-8 mb-4">Verbraucherstreitschlichtung</h2>
-    <p class="mb-4">Die EU-Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href="https://ec.europa.eu/consumers/odr" target="_blank">https://ec.europa.eu/consumers/odr</a><br>Wir sind weder verpflichtet noch bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+    <p class="mb-4">Wir sind weder verpflichtet noch bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
   </div>
 </template>
 
